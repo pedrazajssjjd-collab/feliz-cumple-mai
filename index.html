@@ -37,9 +37,34 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--rose);outline-offse
 <style>
 #petals{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 #petals i{position:absolute;top:-30px;width:12px;height:12px;background:var(--rose);border-radius:12px 0 12px 0;opacity:.45;animation:fall linear infinite}
+#petals i.h{background:none;width:auto;height:auto;border-radius:0;line-height:1;opacity:.55}
+:root{--lila:#b48cff}
 @keyframes fall{to{transform:translate(var(--dx),110vh) rotate(540deg)}}
 </style>
 <div id="petals" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <linearGradient id="lp" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff6f9f"/><stop offset=".55" stop-color="#ffc2d6"/><stop offset="1" stop-color="#fff5f8"/></linearGradient>
+ <symbol id="lily" viewBox="0 0 100 120">
+  <path d="M50 62 C 52 80, 48 100, 52 120" stroke="#5f8f5a" stroke-width="3" fill="none"/>
+  <path d="M51 96 C 66 86, 78 88, 84 80 C 74 96, 62 98, 51 100Z" fill="#6fa86a"/>
+  <g fill="url(#lp)" stroke="#e85a8a" stroke-width=".6">
+   <path d="M50 60 C 40 46, 30 26, 14 18 C 30 18, 46 34, 50 60Z"/>
+   <path d="M50 60 C 60 46, 70 26, 86 18 C 70 18, 54 34, 50 60Z"/>
+   <path d="M50 60 C 44 40, 44 18, 50 2 C 56 18, 56 40, 50 60Z"/>
+   <path d="M50 60 C 36 56, 18 58, 4 50 C 20 44, 40 48, 50 60Z"/>
+   <path d="M50 60 C 64 56, 82 58, 96 50 C 80 44, 60 48, 50 60Z"/>
+  </g>
+  <g stroke="#f3c56b" stroke-width="1.2" fill="#d9743a">
+   <path d="M50 58 L40 34" fill="none"/><path d="M50 58 L50 30" fill="none"/><path d="M50 58 L60 34" fill="none"/>
+   <ellipse cx="40" cy="33" rx="2.4" ry="3.6"/><ellipse cx="50" cy="29" rx="2.4" ry="3.6"/><ellipse cx="60" cy="33" rx="2.4" ry="3.6"/>
+  </g>
+ </symbol>
+</defs></svg>
+<style>
+.lily{position:absolute;width:86px;height:104px;pointer-events:none;filter:drop-shadow(0 6px 10px #0007);z-index:0}
+.lily.ll{left:-10px;transform:rotate(-18deg)}.lily.lr{right:-10px;transform:rotate(18deg) scaleX(-1)}
+.borahae{color:var(--lila);font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px}
+</style>
 <style>
 #mus{position:fixed;right:14px;bottom:14px;z-index:20;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:#33101fe6;color:var(--rose);display:grid;place-items:center;box-shadow:0 6px 20px -6px #000}
 #mus.on{display:grid}
@@ -91,6 +116,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--rose);outline-offse
     <span class="burst" id="burst"></span>
   </button>
   <p>Toca el regalo, chica habilidosa.</p>
+  <svg class="lily ll" style="bottom:40px" viewBox="0 0 100 120"><use href="#lily"/></svg>
+  <svg class="lily lr" style="bottom:40px" viewBox="0 0 100 120"><use href="#lily"/></svg>
 </section>
 
 <!-- MENÚ -->
@@ -110,7 +137,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--rose);outline-offse
 .sign{text-align:center;color:var(--soft);font-size:14px;margin-top:30px}
 </style>
 <section class="view" id="menu">
-  <header>
+  <header style="position:relative">
+    <svg class="lily ll" style="top:0" viewBox="0 0 100 120"><use href="#lily"/></svg>
+    <svg class="lily lr" style="top:0" viewBox="0 0 100 120"><use href="#lily"/></svg>
     <span class="age">18 años</span>
     <h1>Feliz cumpleaños, <span>Mai</span></h1>
     <p>Chica habilidosa, chica cool, chica biker. Esto es para ti.</p>
@@ -133,7 +162,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--rose);outline-offse
       <b>Una pregunta</b><small>ábrela de última</small>
     </button>
   </div>
-  <p class="sign">Hecho con cariño por Farid, chico habilidoso</p>
+  <p class="sign"><span class="borahae">Borahae, Mai ♥</span><br>Hecho con cariño por Farid, chico habilidoso</p>
 </section>
 
 <!-- CARTA -->
@@ -159,6 +188,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--rose);outline-offse
     <p>Eso sí: odio que me digas «bro» y odio que te desaparezcas… pero igual aquí sigo, esperando tu próximo mensaje.</p>
     <p>Te quiero mucho, Mai.</p>
     <p class="firma">Con cariño,<br>Farid, chico habilidoso</p>
+    <svg class="lily lr" style="bottom:-20px;right:-6px;width:96px;height:116px" viewBox="0 0 100 120"><use href="#lily"/></svg>
   </article></div>
 </section>
 
@@ -221,8 +251,13 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--rose);outline-offse
 .box{background:linear-gradient(160deg,var(--card),#260b17);border:1px solid var(--line);border-radius:22px;padding:clamp(24px,6vw,40px) 20px;text-align:center;position:relative;min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;margin-top:20px}
 .box h3{font-size:clamp(30px,7vw,40px);font-style:italic}
 .box p{color:var(--soft);margin:0;max-width:32ch}
-.yn{display:flex;gap:12px;justify-content:center;align-items:center;min-height:60px;position:relative;width:100%}
-#no{position:relative;transition:transform .25s}
+.yn{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;min-height:70px;width:100%}
+#si{font-size:calc(17px + var(--n,0)*5px);min-height:calc(48px + var(--n,0)*10px);padding:0 calc(26px + var(--n,0)*8px);transition:all .35s cubic-bezier(.3,1.5,.5,1)}
+#si.full{width:100%;max-width:420px;font-size:26px;min-height:68px;padding:0 20px;white-space:nowrap}
+#no{font-size:calc(17px - var(--n,0)*1.2px);transition:all .3s}
+#no.shake{animation:shake .4s}
+@keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+#nomsg{min-height:24px;color:var(--rose);font-size:15px}
 .heart{width:56px;height:56px;color:var(--rose);animation:beat 1.2s ease-in-out infinite}
 @keyframes beat{0%,100%{transform:scale(1)}20%{transform:scale(1.15)}40%{transform:scale(1)}}
 .opts{display:grid;gap:10px;width:100%;max-width:420px}
@@ -252,7 +287,8 @@ const $=s=>document.querySelector(s);
 
 // pétalos
 const pet=$('#petals');
-for(let i=0;i<18;i++){const e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.setProperty('--dx',(Math.random()*160-80)+'px');e.style.animationDuration=(9+Math.random()*10)+'s';e.style.animationDelay=(-Math.random()*18)+'s';const s=8+Math.random()*9;e.style.width=e.style.height=s+'px';if(i%3==0)e.style.background='var(--gold)';pet.appendChild(e)}
+for(let i=0;i<30;i++){const e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.setProperty('--dx',(Math.random()*160-80)+'px');e.style.animationDuration=(9+Math.random()*10)+'s';e.style.animationDelay=(-Math.random()*18)+'s';const s=8+Math.random()*9;
+ if(i%2){e.className='h';e.textContent='\u2665';e.style.fontSize=(12+Math.random()*12)+'px';e.style.color=i%4==1?'var(--lila)':'var(--rose)'}else{e.style.width=e.style.height=s+'px';if(i%3==0)e.style.background='var(--gold)'}pet.appendChild(e)}
 
 // navegación
 const views=['inicio','menu','carta','razones','album','pregunta'];
@@ -319,11 +355,13 @@ const CUANDO=['El viernes','Todos los días de aquí en adelante'];
 const HORAS=[];for(let h=8;h<=22;h++)for(const m of['00','30']){if(h===22&&m==='30')break;const hh=h%12||12;HORAS.push(`${hh}:${m} ${h<12?'a. m.':'p. m.'}`)}
 let hora='';
 let plan='',cuando='',noTries=0;
-const noTxt=['No','¿Segura?','Piénsalo bien','Chica habilidosa…','Ese botón no sirve','Solo queda el sí'];
-function s1(){step.innerHTML=`${heart}<h3>¿Saldrías conmigo?</h3><p>Una salida, chica biker. Sin presión.</p><div class="yn"><button class="pill" id="si">Sí</button><button class="pill ghost" id="no">No</button></div>`;
- $('#si').onclick=s2;const no=$('#no');
- const run=e=>{e.preventDefault();noTries++;no.textContent=noTxt[Math.min(noTries,noTxt.length-1)];const r=step.getBoundingClientRect();const x=(Math.random()-.5)*(r.width-140),y=(Math.random()-.5)*140;no.style.transform=`translate(${x}px,${y}px)`;$('#si').style.transform=`scale(${1+Math.min(noTries,6)*.12})`};
- no.addEventListener('mouseenter',run);no.addEventListener('click',run);no.addEventListener('touchstart',run,{passive:false})}
+const NO=[['No',''],['¿Segura?','Mmm, respuesta incorrecta'],['¿Segurísima?','El sí se ve más bonito, ¿no?'],['Piénsalo bien','Chica habilidosa, piénsalo…'],['Te vas a arrepentir','Mira lo grande que está el sí'],['Último chance','El botón del no se está cansando'],['Ok ya no hay no','']];
+function s1(){noTries=0;step.innerHTML=`${heart}<h3>¿Saldrías conmigo?</h3><p>Una salida, chica biker. Sin presión… bueno, un poquito.</p><div class="yn"><button class="pill" id="si">Sí</button><button class="pill ghost" id="no">No</button></div><div id="nomsg" aria-live="polite"></div>`;
+ const si=$('#si'),no=$('#no');si.onclick=s2;
+ no.onclick=()=>{noTries++;const last=noTries>=NO.length-1;si.style.setProperty('--n',noTries);no.style.setProperty('--n',noTries);
+  if(last){no.remove();si.classList.add('full');si.textContent='Sí, obvio \u2665';$('#nomsg').textContent='Ahora solo queda una opción 😌';return}
+  no.textContent=NO[noTries][0];$('#nomsg').textContent=NO[noTries][1];no.classList.remove('shake');void no.offsetWidth;no.classList.add('shake');
+  if(noTries>=3)si.textContent=['Sí','Sí','Sí','Sí, porfa','Sí sí sí','SÍ'][noTries]||'SÍ'}}
 function s2(){step.innerHTML=`${heart}<h3>¡Síííí!</h3><p>Acabas de hacer muy feliz a un chico habilidoso.</p><button class="pill" id="go">¿Y qué hacemos?</button>`;$('#go').onclick=s3}
 function s3(){step.innerHTML=`<h3>¿Qué plan?</h3><p>Escoge uno.</p><div class="opts">${PLANES.map((p,i)=>`<button class="opt" data-p="${i}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${p[2]}</svg></span><span><b>${p[0]}</b><small>${p[1]}</small></span></button>`).join('')}</div>`;
  step.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{plan=PLANES[+b.dataset.p][0];s4()})}
@@ -332,7 +370,7 @@ function s4(){step.innerHTML=`<h3>¿Cuándo?</h3><p>${plan}. Me gusta.</p><div c
 function s45(){step.innerHTML=`<h3>¿A qué hora?</h3><p>${cuando}. Tú pones la hora.</p><div class="hrs">${HORAS.map(h=>`<button class="hr" data-h="${h}">${h}</button>`).join('')}</div><button class="back" id="bk">← Cambiar día</button>`;
  step.querySelectorAll('.hr').forEach(b=>b.onclick=()=>{hora=b.dataset.h;s5()});$('#bk').onclick=s4}
 function s5(){const msg=`Farid, chico habilidoso: dije que sí 💗\nPlan: ${plan}\nCuándo: ${cuando}\nHora: ${hora}`;
- step.innerHTML=`${heart}<h3>¡Perfecto!</h3><div class="sum"><div><span>Plan</span><b>${plan}</b></div><div><span>Cuándo</span><b>${cuando}</b></div><div><span>Hora</span><b>${hora}</b></div></div><p>Mándame tu respuesta y quedamos.</p><div class="row"><a class="pill" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Enviar por WhatsApp</a><button class="pill ghost" id="cp">Copiar</button></div><button class="back" id="re">Empezar de nuevo</button>`;
+ step.innerHTML=`<svg class="lily ll" style="top:10px" viewBox="0 0 100 120"><use href="#lily"/></svg><svg class="lily lr" style="top:10px" viewBox="0 0 100 120"><use href="#lily"/></svg>${heart}<h3>¡Perfecto!</h3><div class="sum"><div><span>Plan</span><b>${plan}</b></div><div><span>Cuándo</span><b>${cuando}</b></div><div><span>Hora</span><b>${hora}</b></div></div><p>Mándame tu respuesta y quedamos.</p><div class="row"><a class="pill" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Enviar por WhatsApp</a><button class="pill ghost" id="cp">Copiar</button></div><button class="back" id="re">Empezar de nuevo</button>`;
  $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(msg);$('#cp').textContent='Copiado'}catch(e){$('#cp').textContent='No se pudo copiar'}};
  $('#re').onclick=()=>{noTries=0;s1()}}
 s1();
