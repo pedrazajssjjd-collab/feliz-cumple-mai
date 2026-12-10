@@ -29,7 +29,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--rose);outline-offse
 .pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:999px;border:0;background:var(--rose);color:#2a0716;font-weight:600;box-shadow:0 8px 24px -8px #ff6f9f99;transition:transform .2s}
 .pill:active{transform:scale(.96)}
 .pill.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*:not(#petals i),*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -37,7 +37,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--rose);outline-offse
 <style>
 #petals{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 #petals i{position:absolute;top:-30px;width:12px;height:12px;background:var(--rose);border-radius:12px 0 12px 0;opacity:.45;animation:fall linear infinite}
-#petals i.h{background:none;width:auto;height:auto;border-radius:0;line-height:1;opacity:.55}
+#petals i.h{background:none;width:auto;height:auto;border-radius:0;line-height:1;opacity:.85;text-shadow:0 0 12px currentColor;animation-name:fallh}
+@keyframes fallh{0%{transform:translate(0,0) rotate(-15deg) scale(.9)}50%{transform:translate(calc(var(--dx)*-.5),55vh) rotate(15deg) scale(1.1)}100%{transform:translate(var(--dx),115vh) rotate(-15deg) scale(.9)}}
 :root{--lila:#b48cff}
 @keyframes fall{to{transform:translate(var(--dx),110vh) rotate(540deg)}}
 </style>
@@ -298,8 +299,8 @@ const $=s=>document.querySelector(s);
 
 // pétalos
 const pet=$('#petals');
-for(let i=0;i<30;i++){const e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.setProperty('--dx',(Math.random()*160-80)+'px');e.style.animationDuration=(9+Math.random()*10)+'s';e.style.animationDelay=(-Math.random()*18)+'s';const s=8+Math.random()*9;
- if(i%2){e.className='h';e.textContent='\u2665';e.style.fontSize=(12+Math.random()*12)+'px';e.style.color=i%4==1?'var(--lila)':'var(--rose)'}else{e.style.width=e.style.height=s+'px';if(i%3==0)e.style.background='var(--gold)'}pet.appendChild(e)}
+for(let i=0;i<46;i++){const e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.setProperty('--dx',(Math.random()*160-80)+'px');e.style.animationDuration=(9+Math.random()*10)+'s';e.style.animationDelay=(-Math.random()*18)+'s';const s=8+Math.random()*9;
+ if(i%3){e.className='h';e.textContent='\u2665';e.style.fontSize=(16+Math.random()*20)+'px';e.style.color=['#ff6f9f','#b48cff','#ffc2d6','#ff3d7f'][i%4]}else{e.style.width=e.style.height=s+'px';if(i%3==0)e.style.background='var(--gold)'}pet.appendChild(e)}
 
 // navegación
 const views=['inicio','menu','carta','razones','album','pregunta'];
