@@ -43,6 +43,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--rose);outline-offse
 @keyframes fall{to{transform:translate(var(--dx),110vh) rotate(540deg)}}
 </style>
 <div id="petals" aria-hidden="true"></div>
+
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
  <linearGradient id="lp" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff6f9f"/><stop offset=".55" stop-color="#ffc2d6"/><stop offset="1" stop-color="#fff5f8"/></linearGradient>
  <symbol id="lily" viewBox="0 0 100 120">
@@ -64,14 +65,15 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--rose);outline-offse
 <style>
 .lily{position:absolute;width:86px;height:104px;pointer-events:none;filter:drop-shadow(0 6px 10px #0007);z-index:0;animation:sway 3.5s ease-in-out infinite alternate;transform-origin:50% 100%}
 @keyframes sway{from{rotate:-5deg}to{rotate:5deg}}
-@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.92)}to{opacity:1;transform:none}}
-.view.on .tile,.view.on .r,.view.on .ph{animation:pop .55s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes popin{from{opacity:0;transform:translateY(18px) scale(.92)}to{opacity:1;transform:none}}
+.view.on .tile,.view.on .r,.view.on .ph{animation:popin .55s cubic-bezier(.2,1.3,.4,1) both}
 .view.on .tile:nth-child(2),.view.on .r:nth-child(2),.view.on .ph:nth-child(2){animation-delay:.07s}
 .view.on .tile:nth-child(3),.view.on .r:nth-child(3),.view.on .ph:nth-child(3){animation-delay:.14s}
 .view.on .tile:nth-child(4),.view.on .r:nth-child(4),.view.on .ph:nth-child(4){animation-delay:.21s}
 .view.on .r:nth-child(n+5),.view.on .ph:nth-child(n+5){animation-delay:.28s}
-.gift{filter:drop-shadow(0 0 0 #ff6f9f00);animation:wobble 2.6s ease-in-out infinite,glow 2.6s ease-in-out infinite}
-@keyframes glow{50%{filter:drop-shadow(0 0 26px #ff6f9f88)}}
+.gift{touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer;-webkit-user-select:none;user-select:none}
+.gift::before{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(#ff6f9f66,transparent 65%);animation:glow 2.6s ease-in-out infinite;pointer-events:none}
+@keyframes glow{50%{opacity:.25;transform:scale(.9)}}
 .fly{position:fixed;z-index:50;pointer-events:none;font-size:22px;line-height:1;animation:fly 1.4s cubic-bezier(.2,.7,.3,1) forwards}
 @keyframes fly{from{opacity:1;transform:translate(-50%,-50%) scale(.6)}to{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.3) rotate(var(--r))}}
 .lily.ll{left:-10px;transform:rotate(-18deg)}.lily.lr{right:-10px;transform:rotate(18deg) scaleX(-1)}
@@ -95,7 +97,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--rose);outline-offse
 .gift{background:none;border:0;padding:0;width:min(62vw,260px);aspect-ratio:1;position:relative;animation:wobble 2.6s ease-in-out infinite}
 @keyframes wobble{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-5deg)}90%{transform:rotate(5deg)}95%{transform:rotate(-3deg)}}
 .gift svg{width:100%;height:100%;overflow:visible}
-.gift .lid{transition:transform .8s cubic-bezier(.3,1.4,.5,1),opacity .8s}
+button,.pill,.tile,.opt,.hr,.r,.ph{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.gift svg,.gift svg *{pointer-events:none}
+.gift .lid{transform-box:fill-box;transform-origin:50% 100%;transition:transform .8s cubic-bezier(.3,1.4,.5,1),opacity .8s}
 .gift.open{animation:none}
 .gift.open .lid{transform:translate(40px,-120px) rotate(28deg);opacity:0}
 .burst{position:absolute;inset:0;pointer-events:none}
@@ -317,7 +321,7 @@ function play(){song.volume=.7;const p=song.play();if(p)p.then(()=>mus.classList
 mus.addEventListener('click',()=>{if(song.paused){play()}else{song.pause();mus.classList.remove('playing')}});
 document.addEventListener('click',e=>{if(e.target.closest('[data-go]')&&song.paused&&!mus.dataset.touched)play()},{once:true});
 mus.addEventListener('click',()=>mus.dataset.touched=1);
-gift.addEventListener('click',()=>{if(gift.classList.contains('open'))return;gift.classList.add('open');play();setTimeout(()=>show('menu'),1100)});
+gift.addEventListener('click',()=>{if(gift.classList.contains('open'))return;gift.classList.add('open');setTimeout(()=>show('menu'),1100);try{play()}catch(e){}});
 
 // razones
 const R=[
