@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feliz cumpleaños, Mai</title>
+<meta name="claude:search" content="Página de cumpleaños romántica en tonos vino y rosa con un regalo que se abre, una carta, diez razones que se revelan al tocarlas y un álbum de fotos en blanco y negro que se colorean. Termina con una invitación a salir con botones de sí y no y opciones de plan. Parecida a las páginas web de amor tipo TikTok.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tierno, íntimo, un poco chistoso (chica habilidosa / chica biker)
+   IDEA: un regalo envuelto que se abre y adentro hay una cajita de recuerdos con 4 sobres
+   PICTURE: caja de regalo dibujada con moño; pétalos cayendo sobre fondo vino
+   COLOUR and TYPE: vino profundo, rosa vivo de acento, oro rosa suave; Cormorant Garamond itálica + Jost
+   LAYOUT: una columna centrada tipo tarjeta, vistas que se abren desde un menú de 4 sobres */
+:root{color-scheme:dark;--bg:#1b0711;--bg2:#2c0c1c;--card:#33101f;--line:#5a2238;--ink:#f8e9ee;--soft:#d7b3c0;--rose:#ff6f9f;--gold:#eab8a0}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,var(--bg2),var(--bg) 70%) fixed;color:var(--ink);font:16px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.view{display:none;min-height:100dvh;padding:28px max(5vw,18px) 64px;max-width:760px;margin:0 auto;position:relative;z-index:1}
+.view.on{display:block;animation:rise .6s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.back{background:none;border:0;color:var(--soft);padding:10px 0;min-height:44px;font-size:15px}
+.back:hover{color:var(--rose)}
+.kick{color:var(--gold);font-size:14px;letter-spacing:.02em;margin:0 0 6px}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:999px;border:0;background:var(--rose);color:#2a0716;font-weight:600;box-shadow:0 8px 24px -8px #ff6f9f99;transition:transform .2s}
+.pill:hover{transform:translateY(-2px)}
+.pill.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#petals{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#petals i{position:absolute;top:-30px;width:12px;height:12px;background:var(--rose);border-radius:12px 0 12px 0;opacity:.45;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(540deg)}}
+</style>
+<div id="petals" aria-hidden="true"></div>
+<style>
+#mus{position:fixed;right:14px;bottom:14px;z-index:20;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:#33101fe6;color:var(--rose);display:grid;place-items:center;box-shadow:0 6px 20px -6px #000}
+#mus.on{display:grid}
+#mus svg{width:22px;height:22px}
+#mus.playing svg{animation:beat 1.2s ease-in-out infinite}
+</style>
+<audio id="song" src="img/cancion.mp3" loop preload="auto"></audio>
+<button id="mus" aria-label="Pausar o reproducir la canción"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button>
+
+<!-- INICIO: el regalo -->
+<style>
+#inicio{display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px}
+#inicio.on{display:flex}
+#inicio h1{font-size:clamp(38px,9vw,56px);font-style:italic}
+#inicio p{color:var(--soft);margin:0;max-width:30ch}
+.gift{background:none;border:0;padding:0;width:min(62vw,260px);aspect-ratio:1;position:relative;animation:wobble 2.6s ease-in-out infinite}
+@keyframes wobble{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-5deg)}90%{transform:rotate(5deg)}95%{transform:rotate(-3deg)}}
+.gift svg{width:100%;height:100%;overflow:visible}
+.gift .lid{transition:transform .8s cubic-bezier(.3,1.4,.5,1),opacity .8s}
+.gift.open{animation:none}
+.gift.open .lid{transform:translate(40px,-120px) rotate(28deg);opacity:0}
+.burst{position:absolute;inset:0;pointer-events:none}
+.burst b{position:absolute;left:50%;top:45%;width:10px;height:10px;border-radius:50%;background:var(--rose);opacity:0}
+.gift.open .burst b{animation:pop 1s ease-out forwards}
+@keyframes pop{0%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y)))}}
+</style>
+<section class="view on" id="inicio">
+  <p class="kick">Para Mai, de Farid</p>
+  <h1>Mai, tengo algo para ti</h1>
+  <button class="gift" id="gift" aria-label="Abrir el regalo">
+    <svg viewBox="0 0 200 200" aria-hidden="true">
+      <defs>
+        <linearGradient id="gb" x1="0" x2="1"><stop offset="0" stop-color="#c2335f"/><stop offset=".55" stop-color="#e8467a"/><stop offset="1" stop-color="#a3264e"/></linearGradient>
+        <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#d93d6d"/><stop offset=".55" stop-color="#ff6f9f"/><stop offset="1" stop-color="#b52b57"/></linearGradient>
+      </defs>
+      <ellipse cx="100" cy="186" rx="74" ry="9" fill="#000" opacity=".35"/>
+      <rect x="34" y="84" width="132" height="100" rx="6" fill="url(#gb)"/>
+      <rect x="34" y="84" width="132" height="14" fill="#000" opacity=".15"/>
+      <rect x="90" y="84" width="20" height="100" fill="#f6c9b5"/>
+      <rect x="90" y="84" width="6" height="100" fill="#fff" opacity=".35"/>
+      <g class="lid">
+        <rect x="26" y="62" width="148" height="28" rx="6" fill="url(#gl)"/>
+        <rect x="88" y="62" width="24" height="28" fill="#f6c9b5"/>
+        <path d="M100 62 C 70 30, 46 44, 62 58 C 72 66, 92 64, 100 62Z" fill="#f6c9b5"/>
+        <path d="M100 62 C 130 30, 154 44, 138 58 C 128 66, 108 64, 100 62Z" fill="#eab8a0"/>
+        <circle cx="100" cy="61" r="8" fill="#eab8a0"/>
+      </g>
+    </svg>
+    <span class="burst" id="burst"></span>
+  </button>
+  <p>Toca el regalo, chica habilidosa.</p>
+</section>
+
+<!-- MENÚ -->
+<style>
+#menu header{text-align:center;padding:26px 0 26px}
+#menu h1{font-size:clamp(42px,10vw,64px);font-style:italic}
+#menu h1 span{color:var(--rose)}
+#menu header p{color:var(--soft);margin:10px auto 0;max-width:34ch}
+.age{display:inline-block;font-family:"Cormorant Garamond",serif;font-size:20px;color:var(--gold);border:1px solid #eab8a055;border-radius:999px;padding:2px 16px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tile{background:linear-gradient(160deg,var(--card),#260b17);border:1px solid var(--line);border-radius:18px;padding:22px 16px;text-align:center;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;transition:transform .25s,border-color .25s}
+.tile:hover{transform:translateY(-3px);border-color:var(--rose)}
+.tile svg{width:38px;height:38px;color:var(--rose)}
+.tile b{font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:600;line-height:1.1}
+.tile small{color:var(--soft);font-size:13px}
+.tile.big{grid-column:1/-1;min-height:120px;background:linear-gradient(135deg,#5a1530,#33101f)}
+.sign{text-align:center;color:var(--soft);font-size:14px;margin-top:30px}
+</style>
+<section class="view" id="menu">
+  <header>
+    <span class="age">18 años</span>
+    <h1>Feliz cumpleaños, <span>Mai</span></h1>
+    <p>Chica habilidosa, chica cool, chica biker. Esto es para ti.</p>
+  </header>
+  <div class="grid">
+    <button class="tile" data-go="carta">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+      <b>Una carta</b><small>para leer despacio</small>
+    </button>
+    <button class="tile" data-go="razones">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>
+      <b>10 razones</b><small>por las que eres increíble</small>
+    </button>
+    <button class="tile" data-go="album">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>
+      <b>Tu álbum</b><small>de bebé a diva</small>
+    </button>
+    <button class="tile" data-go="pregunta">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg>
+      <b>Una pregunta</b><small>ábrela de última</small>
+    </button>
+  </div>
+  <p class="sign">Hecho con cariño por Farid, chico habilidoso</p>
+</section>
+
+<!-- CARTA -->
+<style>
+.env{position:relative;margin:18px auto 0;max-width:560px}
+.paper{background:#fbf1ee;color:#3a1322;border-radius:6px;padding:clamp(26px,6vw,48px);box-shadow:0 30px 60px -20px #000c;position:relative;transform-origin:top;animation:unfold .9s ease both}
+@keyframes unfold{from{transform:rotateX(70deg);opacity:0}to{transform:none;opacity:1}}
+.paper::before{content:"";position:absolute;inset:10px;border:1px solid #e2b9c4;border-radius:3px;pointer-events:none}
+.paper h2{font-size:clamp(34px,7vw,44px);font-style:italic;color:#b8285a;margin-bottom:18px}
+.paper p{margin:0 0 14px;font-size:17px}
+.paper .firma{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:24px;color:#b8285a;margin-top:22px;line-height:1.2}
+</style>
+<section class="view" id="carta">
+  <button class="back" data-go="menu">← Volver</button>
+  <div class="env"><article class="paper">
+    <h2>Querida Mai,</h2>
+    <p>Feliz cumpleaños. Dieciocho años ya, chica habilidosa.</p>
+    <p>Quería hacerte algo distinto a un simple mensaje, porque tú no eres una persona simple. Todavía me acuerdo de cuando Leslye nos metió a un grupo de WhatsApp para presentarnos. Yo estaba tan nervioso que no sabía qué decirte… y la verdad, todavía me pongo nervioso contigo. Nunca le voy a agradecer lo suficiente a Leslye.</p>
+    <p>Me gusta lo tuya que eres. Dices las cosas de frente, no te importa lo que piensen, y aun así entiendes y comprendes a los demás como muy pocos lo hacen. Eres espontánea, hablar contigo siempre me da risa, y cuando uno está mal, tú estás.</p>
+    <p>Y no lo digo solo yo: eres la mejor tía y la mejor prima, tu abuela te quiere muchísimo, y estoy seguro de que tu abuelito, desde el cielo, también está orgulloso de ti hoy.</p>
+    <p>Me encanta hacerte sonreír. De verdad, es de mis cosas favoritas. Tal vez yo no sea tanto para ti, y está bien, pero tú para mí sí eres muy importante, y hoy quería que lo supieras.</p>
+    <p>Que estos 18 te traigan todo lo bonito que mereces: que por fin veas a BTS, que Jungkook venga a cantarte, muchas risas… y ojalá menos stickers de Westcol mirándome con asco. Mentira, sigue mandándolos.</p>
+    <p>Te quiero mucho, Mai.</p>
+    <p class="firma">Con cariño,<br>Farid, chico habilidoso</p>
+  </article></div>
+</section>
+
+<!-- RAZONES -->
+<style>
+#razones h2,#album h2,#pregunta h2{font-size:clamp(34px,8vw,48px);font-style:italic;text-align:center;margin:8px 0 6px}
+.sub{text-align:center;color:var(--soft);margin:0 0 22px}
+.rz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.r{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left;min-height:118px;display:flex;flex-direction:column;gap:6px;transition:background .3s,border-color .3s}
+.r .n{font-family:"Cormorant Garamond",serif;font-size:15px;color:var(--gold)}
+.r .t{font-family:"Cormorant Garamond",serif;font-size:21px;font-weight:600;line-height:1.15}
+.r .d{color:var(--soft);font-size:14.5px;line-height:1.45;display:none}
+.r.open{background:linear-gradient(160deg,#4a1429,#33101f);border-color:var(--rose)}
+.r.open .d{display:block;animation:rise .4s ease both}
+.r .hint{font-size:13px;color:var(--rose);margin-top:auto}
+.r.open .hint{display:none}
+.r:last-child{grid-column:1/-1}
+.count{text-align:center;color:var(--soft);font-size:14px;margin-top:16px}
+@media(max-width:380px){.rz{grid-template-columns:1fr}}
+</style>
+<section class="view" id="razones">
+  <button class="back" data-go="menu">← Volver</button>
+  <h2>10 razones por las que eres increíble</h2>
+  <p class="sub">Toca cada una para abrirla.</p>
+  <div class="rz" id="rz"></div>
+  <p class="count" id="count">0 de 10 abiertas</p>
+</section>
+
+<!-- ÁLBUM -->
+<style>
+.al{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ph{position:relative;padding:0;border:0;border-radius:12px;overflow:hidden;aspect-ratio:3/4;background:#2a0c18}
+.ph img,.ph video{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.05);transition:filter .5s,transform .5s}
+.ph:hover img,.ph:focus-visible img{filter:none;transform:scale(1.04)}
+.ph .play{position:absolute;inset:0;display:grid;place-items:center}
+.ph .play span{width:46px;height:46px;border-radius:50%;background:#ff6f9fdd;display:grid;place-items:center}
+.ph.wide{grid-column:span 2;aspect-ratio:auto}
+@media(max-width:480px){.al{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lb{position:fixed;inset:0;background:#0d0308f2;z-index:10;display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:12px}
+.lb.on{display:flex}
+.lb figure{margin:0;max-width:min(92vw,520px);text-align:center}
+.lb img,.lb video{max-width:100%;max-height:70dvh;border-radius:12px;display:block;margin:0 auto}
+.lb figcaption{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;margin-top:12px}
+.lb nav{display:flex;gap:10px}
+.lb nav button{min-width:48px;min-height:48px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+</style>
+<section class="view" id="album">
+  <button class="back" data-go="menu">← Volver</button>
+  <h2>Tu álbum</h2>
+  <p class="sub">De 7 kilos de ojo a chica biker. Toca una foto.</p>
+  <div class="al" id="al"></div>
+</section>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto">
+  <figure><div id="lbm"></div><figcaption id="lbc"></figcaption></figure>
+  <nav><button id="lbp" aria-label="Anterior">←</button><button id="lbx" aria-label="Cerrar">✕</button><button id="lbn" aria-label="Siguiente">→</button></nav>
+</div>
+
+<!-- PREGUNTA -->
+<style>
+.box{background:linear-gradient(160deg,var(--card),#260b17);border:1px solid var(--line);border-radius:22px;padding:clamp(24px,6vw,40px) 20px;text-align:center;position:relative;min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;margin-top:20px}
+.box h3{font-size:clamp(30px,7vw,40px);font-style:italic}
+.box p{color:var(--soft);margin:0;max-width:32ch}
+.yn{display:flex;gap:12px;justify-content:center;align-items:center;min-height:60px;position:relative;width:100%}
+#no{position:relative;transition:transform .25s}
+.heart{width:56px;height:56px;color:var(--rose);animation:beat 1.2s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}20%{transform:scale(1.15)}40%{transform:scale(1)}}
+.opts{display:grid;gap:10px;width:100%;max-width:420px}
+.opt{display:flex;align-items:center;gap:14px;text-align:left;background:#ffffff08;border:1px solid var(--line);border-radius:16px;padding:14px 16px;min-height:60px;transition:border-color .2s,background .2s}
+.opt:hover,.opt.sel{border-color:var(--rose);background:#ff6f9f1a}
+.opt .ic{flex:none;width:40px;height:40px;border-radius:50%;background:#ff6f9f22;display:grid;place-items:center;color:var(--rose)}
+.opt .ic svg{width:22px;height:22px}
+.opt b{display:block;font-weight:600}
+.opt small{color:var(--soft);font-size:13.5px}
+.sum{background:#ffffff08;border:1px dashed var(--line);border-radius:14px;padding:14px 18px;text-align:left;width:100%;max-width:420px}
+.sum div{display:flex;justify-content:space-between;gap:12px;padding:4px 0}
+.sum span{color:var(--soft);flex:none}.sum b{text-align:right}
+.hrs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;max-width:420px;max-height:46dvh;overflow-y:auto;padding:2px}
+.hr{min-height:46px;border-radius:12px;border:1px solid var(--line);background:#ffffff08;font-size:15px;white-space:nowrap}
+.hr:hover{border-color:var(--rose);background:#ff6f9f1a}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.row a{text-decoration:none}
+</style>
+<section class="view" id="pregunta">
+  <button class="back" data-go="menu">← Volver</button>
+  <div class="box" id="step"></div>
+</section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+
+// pétalos
+const pet=$('#petals');
+for(let i=0;i<18;i++){const e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.setProperty('--dx',(Math.random()*160-80)+'px');e.style.animationDuration=(9+Math.random()*10)+'s';e.style.animationDelay=(-Math.random()*18)+'s';const s=8+Math.random()*9;e.style.width=e.style.height=s+'px';if(i%3==0)e.style.background='var(--gold)';pet.appendChild(e)}
+
+// navegación
+const views=['inicio','menu','carta','razones','album','pregunta'];
+function show(id,push=true){if(!views.includes(id))id='inicio';document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));window.scrollTo(0,0);if(push&&location.hash!=='#'+id)history.replaceState(null,'','#'+id)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)show(b.dataset.go)});
+const start=location.hash.slice(1);show(views.includes(start)&&start!=='inicio'?start:'inicio',false);
+addEventListener('hashchange',()=>show(location.hash.slice(1),false));
+
+// regalo
+const gift=$('#gift'),burst=$('#burst');
+for(let i=0;i<16;i++){const b=document.createElement('b');const a=i/16*Math.PI*2,r=90+Math.random()*50;b.style.setProperty('--x',Math.cos(a)*r+'px');b.style.setProperty('--y',Math.sin(a)*r+'px');if(i%2)b.style.background='var(--gold)';burst.appendChild(b)}
+const song=$('#song'),mus=$('#mus');
+function play(){song.volume=.7;const p=song.play();if(p)p.then(()=>mus.classList.add('playing')).catch(()=>{});mus.classList.add('on')}
+mus.addEventListener('click',()=>{if(song.paused){play()}else{song.pause();mus.classList.remove('playing')}});
+document.addEventListener('click',e=>{if(e.target.closest('[data-go]')&&song.paused&&!mus.dataset.touched)play()},{once:true});
+mus.addEventListener('click',()=>mus.dataset.touched=1);
+gift.addEventListener('click',()=>{if(gift.classList.contains('open'))return;gift.classList.add('open');play();setTimeout(()=>show('menu'),1100)});
+
+// razones
+const R=[
+['Eres tan tuya','Tienes tu propia forma de ser y no te importa lo que digan. Eso casi nadie lo tiene.'],
+['Dices las cosas de frente','Sin vueltas, sin rodeos. Contigo uno siempre sabe dónde está parado.'],
+['Entiendes a la gente','Comprendes a los demás de una forma que muy pocos pueden.'],
+['Eres espontánea','Nunca sé con qué vas a salir, y eso me encanta.'],
+['Estás cuando uno está mal','Cuando me he sentido mal, me has apoyado. Eso no se olvida.'],
+['Me haces reír','Hablar contigo siempre termina conmigo riéndome solo frente al celular.'],
+['Tus ojos','No hay mucho que explicar aquí. Ya sabes.'],
+['El sticker de Westcol','El de Westcol mirándome con asco. Lo odio, sabes que lo odio, lo sigues mandando… y me sigue dando risa.'],
+['Lo mucho que amas a BTS y a Jungkook','Me gusta verte hablar de lo que te gusta con tantas ganas. Ojalá un día Jungkook venga a cantarte.'],
+['Tu sonrisa','Me encanta hacerte sonreír, porque me encanta cuando sonríes. Eres muy importante para mí.']];
+const rz=$('#rz');
+rz.innerHTML=R.map((r,i)=>`<button class="r" aria-expanded="false"><span class="n">Razón ${i+1}</span><span class="t">${r[0]}</span><span class="d">${r[1]}</span><span class="hint">Tocar para abrir</span></button>`).join('');
+rz.addEventListener('click',e=>{const c=e.target.closest('.r');if(!c)return;c.classList.toggle('open');c.setAttribute('aria-expanded',c.classList.contains('open'));const n=rz.querySelectorAll('.r.open').length;$('#count').textContent=n===10?'Las 10 abiertas. Y podría seguir.':`${n} de 10 abiertas`});
+
+// álbum
+const P=[
+['f01.jpg','7 kilos de ojo'],['f02.jpg','Angelito certificado'],['f03.jpg','Cool desde chiquita'],['f04.jpg','Versión vallenata'],
+['f05.jpg','Diva desde siempre'],['f06.jpg','La chica biker en sus inicios'],['f07.jpg','Skincare nivel ninja'],['f08.jpg','Patrocinada por Bon Ice'],
+['clip.mp4','Ella hablando y yo escuchando','clip.jpg'],
+['f09.jpg','Su lado barbón'],['f10.jpg','Modo antimosquitos activado'],['f11.jpg','No te metas con ella'],['f12.jpg','Esa sonrisa'],
+['f13.jpg','Ángulo de diva'],
+['f21.jpg','La mejor tía del mundo'],['f19.jpg','La prima más rockera'],['f20.jpg','Reina, obvio'],['f18.jpg','Esa sonrisa que me encanta'],
+['f17.jpg','Chica cool'],['f22.jpg','Chica biker, versión editorial'],['f23.jpg','Nadie posa como ella'],['f14.jpg','Habilidosa hasta con la cara'],['f15.jpg','Misteriosa'],['f16.jpg','Esos ojos']];
+const al=$('#al');
+al.innerHTML=P.map((p,i)=>p[0].endsWith('.mp4')
+ ?`<button class="ph" data-i="${i}" aria-label="Ver video: ${p[1]}"><img src="img/${p[2]}" alt="" loading="lazy"><span class="play"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="#2a0716"><path d="M7 4v16l13-8z"/></svg></span></span></button>`
+ :`<button class="ph" data-i="${i}" aria-label="${p[1]}"><img src="img/${p[0]}" alt="${p[1]}" loading="lazy"></button>`).join('');
+let cur=0;const lb=$('#lb');
+function open(i){cur=(i+P.length)%P.length;const p=P[cur];$('#lbm').innerHTML=p[0].endsWith('.mp4')?`<video src="img/${p[0]}" poster="img/${p[2]}" controls playsinline autoplay></video>`:`<img src="img/${p[0]}" alt="">`;$('#lbc').textContent=p[1];lb.classList.add('on')}
+function close(){lb.classList.remove('on');$('#lbm').innerHTML=''}
+al.addEventListener('click',e=>{const b=e.target.closest('.ph');if(b)open(+b.dataset.i)});
+$('#lbp').onclick=()=>open(cur-1);$('#lbn').onclick=()=>open(cur+1);$('#lbx').onclick=close;
+lb.addEventListener('click',e=>{if(e.target===lb)close()});
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')open(cur-1);if(e.key==='ArrowRight')open(cur+1)});
+
+// pregunta
+const step=$('#step');
+const heart='<svg class="heart" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-4.9-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.1-8 11-8 11Z"/></svg>';
+const PLANES=[
+['Solo comer','Tú escoges el sitio, yo invito','<path d="M7 3v8M5 3v4a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 0-3 3-3 6s1 3 3 3v9"/>'],
+['Caminar','Sin rumbo, solo hablando','<circle cx="13" cy="4" r="2"/><path d="m9 21 2-6 3 3v5M7 12l3-4 4 1 3 3M11 15l-1-5"/>'],
+['Quedarme una hora mirándote y escuchándote mientras hablas','Sin contacto, solo tú hablando y yo escuchando','<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>']];
+const CUANDO=['El viernes','Todos los días de aquí en adelante'];
+const HORAS=[];for(let h=8;h<=22;h++)for(const m of['00','30']){if(h===22&&m==='30')break;const hh=h%12||12;HORAS.push(`${hh}:${m} ${h<12?'a. m.':'p. m.'}`)}
+let hora='';
+let plan='',cuando='',noTries=0;
+const noTxt=['No','¿Segura?','Piénsalo bien','Chica habilidosa…','Ese botón no sirve','Solo queda el sí'];
+function s1(){step.innerHTML=`${heart}<h3>¿Saldrías conmigo?</h3><p>Una salida, chica biker. Sin presión.</p><div class="yn"><button class="pill" id="si">Sí</button><button class="pill ghost" id="no">No</button></div>`;
+ $('#si').onclick=s2;const no=$('#no');
+ const run=e=>{e.preventDefault();noTries++;no.textContent=noTxt[Math.min(noTries,noTxt.length-1)];const r=step.getBoundingClientRect();const x=(Math.random()-.5)*(r.width-140),y=(Math.random()-.5)*140;no.style.transform=`translate(${x}px,${y}px)`;$('#si').style.transform=`scale(${1+Math.min(noTries,6)*.12})`};
+ no.addEventListener('mouseenter',run);no.addEventListener('click',run);no.addEventListener('touchstart',run,{passive:false})}
+function s2(){step.innerHTML=`${heart}<h3>¡Síííí!</h3><p>Acabas de hacer muy feliz a un chico habilidoso.</p><button class="pill" id="go">¿Y qué hacemos?</button>`;$('#go').onclick=s3}
+function s3(){step.innerHTML=`<h3>¿Qué plan?</h3><p>Escoge uno.</p><div class="opts">${PLANES.map((p,i)=>`<button class="opt" data-p="${i}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${p[2]}</svg></span><span><b>${p[0]}</b><small>${p[1]}</small></span></button>`).join('')}</div>`;
+ step.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{plan=PLANES[+b.dataset.p][0];s4()})}
+function s4(){step.innerHTML=`<h3>¿Cuándo?</h3><p>${plan}. Me gusta.</p><div class="opts">${CUANDO.map(c=>`<button class="opt" data-c="${c}"><span><b>${c}</b></span></button>`).join('')}</div><button class="back" id="bk">← Cambiar plan</button>`;
+ step.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{cuando=b.dataset.c;s45()});$('#bk').onclick=s3}
+function s45(){step.innerHTML=`<h3>¿A qué hora?</h3><p>${cuando}. Tú pones la hora.</p><div class="hrs">${HORAS.map(h=>`<button class="hr" data-h="${h}">${h}</button>`).join('')}</div><button class="back" id="bk">← Cambiar día</button>`;
+ step.querySelectorAll('.hr').forEach(b=>b.onclick=()=>{hora=b.dataset.h;s5()});$('#bk').onclick=s4}
+function s5(){const msg=`Farid, chico habilidoso: dije que sí 💗\nPlan: ${plan}\nCuándo: ${cuando}\nHora: ${hora}`;
+ step.innerHTML=`${heart}<h3>¡Perfecto!</h3><div class="sum"><div><span>Plan</span><b>${plan}</b></div><div><span>Cuándo</span><b>${cuando}</b></div><div><span>Hora</span><b>${hora}</b></div></div><p>Mándame tu respuesta y quedamos.</p><div class="row"><a class="pill" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Enviar por WhatsApp</a><button class="pill ghost" id="cp">Copiar</button></div><button class="back" id="re">Empezar de nuevo</button>`;
+ $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(msg);$('#cp').textContent='Copiado'}catch(e){$('#cp').textContent='No se pudo copiar'}};
+ $('#re').onclick=()=>{noTries=0;s1()}}
+s1();
+}
+</script>
+</body>
+</html>
