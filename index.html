@@ -27,7 +27,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--rose);outline-offse
 .back:hover{color:var(--rose)}
 .kick{color:var(--gold);font-size:14px;letter-spacing:.02em;margin:0 0 6px}
 .pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:999px;border:0;background:var(--rose);color:#2a0716;font-weight:600;box-shadow:0 8px 24px -8px #ff6f9f99;transition:transform .2s}
-.pill:hover{transform:translateY(-2px)}
+.pill:active{transform:scale(.96)}
 .pill.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -61,7 +61,18 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--rose);outline-offse
  </symbol>
 </defs></svg>
 <style>
-.lily{position:absolute;width:86px;height:104px;pointer-events:none;filter:drop-shadow(0 6px 10px #0007);z-index:0}
+.lily{position:absolute;width:86px;height:104px;pointer-events:none;filter:drop-shadow(0 6px 10px #0007);z-index:0;animation:sway 3.5s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes sway{from{rotate:-5deg}to{rotate:5deg}}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.92)}to{opacity:1;transform:none}}
+.view.on .tile,.view.on .r,.view.on .ph{animation:pop .55s cubic-bezier(.2,1.3,.4,1) both}
+.view.on .tile:nth-child(2),.view.on .r:nth-child(2),.view.on .ph:nth-child(2){animation-delay:.07s}
+.view.on .tile:nth-child(3),.view.on .r:nth-child(3),.view.on .ph:nth-child(3){animation-delay:.14s}
+.view.on .tile:nth-child(4),.view.on .r:nth-child(4),.view.on .ph:nth-child(4){animation-delay:.21s}
+.view.on .r:nth-child(n+5),.view.on .ph:nth-child(n+5){animation-delay:.28s}
+.gift{filter:drop-shadow(0 0 0 #ff6f9f00);animation:wobble 2.6s ease-in-out infinite,glow 2.6s ease-in-out infinite}
+@keyframes glow{50%{filter:drop-shadow(0 0 26px #ff6f9f88)}}
+.fly{position:fixed;z-index:50;pointer-events:none;font-size:22px;line-height:1;animation:fly 1.4s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes fly{from{opacity:1;transform:translate(-50%,-50%) scale(.6)}to{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.3) rotate(var(--r))}}
 .lily.ll{left:-10px;transform:rotate(-18deg)}.lily.lr{right:-10px;transform:rotate(18deg) scaleX(-1)}
 .borahae{color:var(--lila);font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px}
 </style>
@@ -129,7 +140,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--rose);outline-offse
 .age{display:inline-block;font-family:"Cormorant Garamond",serif;font-size:20px;color:var(--gold);border:1px solid #eab8a055;border-radius:999px;padding:2px 16px;margin-bottom:14px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .tile{background:linear-gradient(160deg,var(--card),#260b17);border:1px solid var(--line);border-radius:18px;padding:22px 16px;text-align:center;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;transition:transform .25s,border-color .25s}
-.tile:hover{transform:translateY(-3px);border-color:var(--rose)}
+.tile:active{transform:scale(.97);border-color:var(--rose)}
 .tile svg{width:38px;height:38px;color:var(--rose)}
 .tile b{font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:600;line-height:1.1}
 .tile small{color:var(--soft);font-size:13px}
@@ -222,7 +233,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--rose);outline-offse
 .al{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .ph{position:relative;padding:0;border:0;border-radius:12px;overflow:hidden;aspect-ratio:3/4;background:#2a0c18}
 .ph img,.ph video{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.05);transition:filter .5s,transform .5s}
-.ph:hover img,.ph:focus-visible img{filter:none;transform:scale(1.04)}
+.ph:active img{filter:none;transform:scale(1.04)}
 .ph .play{position:absolute;inset:0;display:grid;place-items:center}
 .ph .play span{width:46px;height:46px;border-radius:50%;background:#ff6f9fdd;display:grid;place-items:center}
 .ph.wide{grid-column:span 2;aspect-ratio:auto}
@@ -252,9 +263,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--rose);outline-offse
 .box h3{font-size:clamp(30px,7vw,40px);font-style:italic}
 .box p{color:var(--soft);margin:0;max-width:32ch}
 .yn{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;min-height:70px;width:100%}
-#si{font-size:calc(17px + var(--n,0)*5px);min-height:calc(48px + var(--n,0)*10px);padding:0 calc(26px + var(--n,0)*8px);transition:all .35s cubic-bezier(.3,1.5,.5,1)}
-#si.full{width:100%;max-width:420px;font-size:26px;min-height:68px;padding:0 20px;white-space:nowrap}
-#no{font-size:calc(17px - var(--n,0)*1.2px);transition:all .3s}
+#si{position:relative;z-index:30;white-space:nowrap;transform:scale(var(--k,1));transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+#no{position:relative;z-index:1}
+.box.q{overflow:visible}
 #no.shake{animation:shake .4s}
 @keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
 #nomsg{min-height:24px;color:var(--rose);font-size:15px}
@@ -355,13 +366,14 @@ const CUANDO=['El viernes','Todos los días de aquí en adelante'];
 const HORAS=[];for(let h=8;h<=22;h++)for(const m of['00','30']){if(h===22&&m==='30')break;const hh=h%12||12;HORAS.push(`${hh}:${m} ${h<12?'a. m.':'p. m.'}`)}
 let hora='';
 let plan='',cuando='',noTries=0;
-const NO=[['No',''],['¿Segura?','Mmm, respuesta incorrecta'],['¿Segurísima?','El sí se ve más bonito, ¿no?'],['Piénsalo bien','Chica habilidosa, piénsalo…'],['Te vas a arrepentir','Mira lo grande que está el sí'],['Último chance','El botón del no se está cansando'],['Ok ya no hay no','']];
+const NO=[['No',''],['¿Segura?','Mmm, respuesta incorrecta'],['¿Segurísima?','El sí se ve más bonito, ¿no?'],['Piénsalo bien','Chica habilidosa, piénsalo…'],['Te vas a arrepentir','Mira lo grande que está el sí'],['Último chance','El botón del no se está cansando'],['¿En serio?','El sí sigue creciendo…'],['Porfa','Ya casi no se ve el no'],['Me voy a poner triste','Toca el sí, es más fácil'],['No acepto ese no','El sí no va a parar de crecer'],['Ya, di que sí','Te lo dije 😌']];
+const SI=['Sí','Sí','Sí','Sí, porfa','Sí sí sí','SÍ','SÍ ♥','SÍ ♥♥','SÍIIII','SÍ, OBVIO'];
+function heartBurst(el){const r=el.getBoundingClientRect();for(let i=0;i<34;i++){const h=document.createElement('span');h.className='fly';h.textContent='\u2665';h.style.left=(r.left+r.width/2)+'px';h.style.top=(r.top+r.height/2)+'px';const a=Math.random()*Math.PI*2,d=120+Math.random()*220;h.style.setProperty('--x',Math.cos(a)*d+'px');h.style.setProperty('--y',Math.sin(a)*d+'px');h.style.setProperty('--r',(Math.random()*120-60)+'deg');h.style.color=['#ff6f9f','#b48cff','#eab8a0','#ffc2d6'][i%4];h.style.fontSize=(14+Math.random()*20)+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),1500)}}
 function s1(){noTries=0;step.innerHTML=`${heart}<h3>¿Saldrías conmigo?</h3><p>Una salida, chica biker. Sin presión… bueno, un poquito.</p><div class="yn"><button class="pill" id="si">Sí</button><button class="pill ghost" id="no">No</button></div><div id="nomsg" aria-live="polite"></div>`;
- const si=$('#si'),no=$('#no');si.onclick=s2;
- no.onclick=()=>{noTries++;const last=noTries>=NO.length-1;si.style.setProperty('--n',noTries);no.style.setProperty('--n',noTries);
-  if(last){no.remove();si.classList.add('full');si.textContent='Sí, obvio \u2665';$('#nomsg').textContent='Ahora solo queda una opción 😌';return}
-  no.textContent=NO[noTries][0];$('#nomsg').textContent=NO[noTries][1];no.classList.remove('shake');void no.offsetWidth;no.classList.add('shake');
-  if(noTries>=3)si.textContent=['Sí','Sí','Sí','Sí, porfa','Sí sí sí','SÍ'][noTries]||'SÍ'}}
+ step.classList.add('q');const si=$('#si'),no=$('#no');si.onclick=()=>{heartBurst(si);step.classList.remove('q');setTimeout(s2,450)};
+ no.onclick=()=>{noTries++;si.style.setProperty('--k',(1+noTries*.45).toFixed(2));
+  const t=NO[noTries%NO.length]||NO[1];no.textContent=noTries%NO.length===0?'No':t[0];$('#nomsg').textContent=t[1];
+  no.classList.remove('shake');void no.offsetWidth;no.classList.add('shake');si.textContent=SI[Math.min(noTries,SI.length-1)]}}
 function s2(){step.innerHTML=`${heart}<h3>¡Síííí!</h3><p>Acabas de hacer muy feliz a un chico habilidoso.</p><button class="pill" id="go">¿Y qué hacemos?</button>`;$('#go').onclick=s3}
 function s3(){step.innerHTML=`<h3>¿Qué plan?</h3><p>Escoge uno.</p><div class="opts">${PLANES.map((p,i)=>`<button class="opt" data-p="${i}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${p[2]}</svg></span><span><b>${p[0]}</b><small>${p[1]}</small></span></button>`).join('')}</div>`;
  step.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{plan=PLANES[+b.dataset.p][0];s4()})}
